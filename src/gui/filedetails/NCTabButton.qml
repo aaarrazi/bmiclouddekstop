@@ -20,7 +20,7 @@ TabButton {
     padding: Style.smallSpacing
     background: Rectangle {
         radius: Style.slightlyRoundedButtonRadius
-        color: tabButton.pressed ? palette.highlight : "transparent"
+        color: tabButton.pressed ? Style.wizardSelectedBackground : "transparent"
     }
 
     contentItem: ColumnLayout {

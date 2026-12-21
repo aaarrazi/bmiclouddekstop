@@ -13,7 +13,7 @@ import Style
 TextArea {
     id: root
 
-    readonly property color accentColor: palette.highlight
+    readonly property color accentColor: Style.brandAccent
     readonly property color secondaryColor: palette.placeholderText
     readonly property alias submitButton: submitButton
 
@@ -37,7 +37,7 @@ TextArea {
 
         flat: true
         icon.source: "image://svgimage-custom-color/confirm.svg" + "/" + root.secondaryColor
-        icon.color: hovered && enabled ? UserModel.currentUser.accentColor : root.secondaryColor
+        icon.color: hovered && enabled ? root.accentColor : root.secondaryColor
 
         enabled: root.text !== ""
 

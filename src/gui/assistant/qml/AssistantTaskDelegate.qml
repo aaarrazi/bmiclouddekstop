@@ -75,7 +75,7 @@ Rectangle {
             wrapMode: Text.WrapAtWordBoundaryOrAnywhere
             color: Style.wizardPrimaryText
             selectedTextColor: Style.wizardSelectedText
-            selectionColor: Style.ncBlue
+            selectionColor: Style.brandAccent
             textFormat: Text.PlainText
             readOnly: true
             selectByMouse: true
@@ -88,7 +88,7 @@ Rectangle {
             wrapMode: Text.WrapAtWordBoundaryOrAnywhere
             color: Style.wizardSecondaryText
             selectedTextColor: Style.wizardSelectedText
-            selectionColor: Style.ncBlue
+            selectionColor: Style.brandAccent
             textFormat: Text.MarkdownText
             readOnly: true
             selectByMouse: true

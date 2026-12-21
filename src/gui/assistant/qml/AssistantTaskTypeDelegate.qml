@@ -72,11 +72,13 @@ Button {
         border.width: root.activeFocus
             ? Style.thickBorderWidth
             : Style.normalBorderWidth
-        border.color: root.checked || root.activeFocus
-            ? Style.assistantSelectionGradientStart
-            : root.hovered
-                ? Style.wizardSecondaryButtonBorder
-                : "transparent"
+        border.color: root.checked
+            ? Style.brandDark
+            : root.activeFocus
+                ? Style.brandAccent
+                : root.hovered
+                    ? Style.wizardSecondaryButtonBorder
+                    : "transparent"
 
         gradient: Gradient {
             orientation: Gradient.Horizontal

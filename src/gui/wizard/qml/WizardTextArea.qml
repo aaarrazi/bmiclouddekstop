@@ -21,7 +21,7 @@ BasicControls.TextArea {
     font.pixelSize: Style.wizardBodyFontPixelSize
     color: Style.wizardPrimaryText
     placeholderTextColor: Style.wizardPlaceholderText
-    selectionColor: Style.ncBlue
+    selectionColor: Style.brandAccent
     selectedTextColor: Style.wizardSelectedText
     Accessible.role: Accessible.EditableText
     Accessible.name: placeholderText
@@ -30,6 +30,6 @@ BasicControls.TextArea {
         radius: Style.wizardTextInputRadius
         color: Style.wizardFieldBackground
         border.width: 1
-        border.color: root.activeFocus ? Style.ncBlue : Style.wizardFieldBorder
+        border.color: root.activeFocus ? Style.brandAccent : Style.wizardFieldBorder
     }
 }

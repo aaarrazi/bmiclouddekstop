@@ -176,7 +176,9 @@ NCContextMenuTextField {
 
                 highlight: Rectangle {
                     anchors.fill: shareeListView.currentItem
-                    color: palette.highlight
+                    color: Style.wizardSelectedBackground
+                    border.width: Style.normalBorderWidth
+                    border.color: Style.brandAccent
                 }
                 highlightFollowsCurrentItem: true
                 highlightMoveDuration: 0

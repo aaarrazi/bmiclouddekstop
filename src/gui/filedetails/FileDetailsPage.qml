@@ -29,7 +29,7 @@ Page {
     property StackView rootStackView: StackView {}
     property bool showCloseButton: false
     property bool backgroundsVisible: true
-    property color accentColor: Style.ncBlue
+    property color accentColor: Style.brandAccent
 
     property FileDetails fileDetails: FileDetails {
         id: fileDetails

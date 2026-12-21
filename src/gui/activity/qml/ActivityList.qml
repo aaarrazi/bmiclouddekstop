@@ -92,7 +92,9 @@ ScrollView {
         highlight: Rectangle {
             id: activityHover
             anchors.fill: activityList.currentItem
-            color: palette.highlight
+            color: Style.wizardSelectedBackground
+            border.width: Style.normalBorderWidth
+            border.color: Style.brandAccent
             radius: Style.mediumRoundedButtonRadius
             visible: activityList.activeFocus && activityList.currentItem !== null
         }

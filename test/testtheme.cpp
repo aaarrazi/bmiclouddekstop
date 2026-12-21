@@ -12,6 +12,8 @@
 #include "theme.h"
 #include "themeutils.h"
 
+#include <QColor>
+#include <QImage>
 #include <QScopeGuard>
 #include <QSettings>
 #include <QStandardPaths>
@@ -37,6 +39,63 @@ private Q_SLOTS:
         OCC::Logger::instance()->setLogDebug(true);
 
         QStandardPaths::setTestModeEnabled(true);
+    }
+
+    void testBrandColors()
+    {
+        const auto theme = OCC::Theme::instance();
+        QCOMPARE(theme->wizardHeaderBackgroundColor(), QColor(u"#2E2925"_s));
+        QCOMPARE(theme->wizardHeaderTitleColor(), QColor(u"#FFFFFF"_s));
+        QCOMPARE(OCC::Theme::defaultColor(), QColor(u"#2E2925"_s));
+        QCOMPARE(OCC::Theme::brandAccentColor(), QColor(u"#FFFFFF"_s));
+        QCOMPARE(OCC::Theme::getBackgroundAwareLinkColor(OCC::Theme::defaultColor()), OCC::Theme::brandAccentColor());
+        QCOMPARE(OCC::Theme::getBackgroundAwareLinkColor(Qt::white), OCC::Theme::defaultColor());
+        QVERIFY(theme->darkMode());
+    }
+
+    void testBrandPalette()
+    {
+        QPalette palette;
+        OCC::Theme::applyBrandPalette(palette);
+
+        QCOMPARE(palette.color(QPalette::Window), QColor(u"#2E2925"_s));
+        QCOMPARE(palette.color(QPalette::WindowText), QColor(u"#FFFFFF"_s));
+        QCOMPARE(palette.color(QPalette::Base), QColor(u"#241F1C"_s));
+        QCOMPARE(palette.color(QPalette::Text), QColor(u"#FFFFFF"_s));
+        QCOMPARE(palette.color(QPalette::Button), QColor(u"#3A332D"_s));
+        QCOMPARE(palette.color(QPalette::ButtonText), QColor(u"#FFFFFF"_s));
+        QCOMPARE(palette.color(QPalette::Highlight), QColor(u"#FFFFFF"_s));
+        QCOMPARE(palette.color(QPalette::HighlightedText), QColor(u"#2E2925"_s));
+        QCOMPARE(palette.color(QPalette::Link), QColor(u"#FFFFFF"_s));
+        QCOMPARE(palette.color(QPalette::Dark), QColor(u"#9B9691"_s));
+        QCOMPARE(palette.color(QPalette::Disabled, QPalette::Text), QColor(u"#9B9691"_s));
+    }
+
+    void testColorAwareIconUsesPaletteColors()
+    {
+        QPalette palette;
+        palette.setColor(QPalette::Base, QColor(u"#241F1C"_s));
+        palette.setColor(QPalette::Text, QColor(u"#FFFFFF"_s));
+        palette.setColor(QPalette::HighlightedText, QColor(u"#2E2925"_s));
+        const auto icon = OCC::Theme::createColorAwareIcon(u":/client/theme/black/activity.svg"_s, palette);
+        QVERIFY(!icon.isNull());
+
+        const auto hasOpaquePixel = [](const QImage &image, const auto &predicate) {
+            for (auto y = 0; y < image.height(); ++y) {
+                for (auto x = 0; x < image.width(); ++x) {
+                    const auto color = image.pixelColor(x, y);
+                    if (color.alpha() == 255 && predicate(color)) {
+                        return true;
+                    }
+                }
+            }
+            return false;
+        };
+
+        const auto normal = icon.pixmap(QSize(64, 64), QIcon::Normal, QIcon::Off).toImage();
+        QVERIFY(hasOpaquePixel(normal, [](const QColor &c) { return c.red() == 0xFF && c.green() == 0xFF && c.blue() == 0xFF; }));
+        const auto selected = icon.pixmap(QSize(64, 64), QIcon::Normal, QIcon::On).toImage();
+        QVERIFY(hasOpaquePixel(selected, [](const QColor &c) { return c.red() == 0x2E && c.green() == 0x29 && c.blue() == 0x25; }));
     }
 
     void testVendorNotice_data()

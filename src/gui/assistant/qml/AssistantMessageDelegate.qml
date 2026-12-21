@@ -55,8 +55,8 @@ Item {
             color: root.isAssistantMessage
                 ? Style.wizardPrimaryText
                 : Style.wizardSelectedText
-            selectedTextColor: Style.wizardSelectedText
-            selectionColor: Style.ncBlue
+            selectedTextColor: root.isAssistantMessage ? Style.wizardSelectedText : Style.wizardPrimaryText
+            selectionColor: root.isAssistantMessage ? Style.brandAccent : Style.brandDark
             textFormat: Text.MarkdownText
             readOnly: true
             selectByMouse: true

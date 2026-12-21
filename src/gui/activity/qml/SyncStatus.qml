@@ -17,7 +17,7 @@ RowLayout {
 
     property var syncStatusModel: null
     property var model: syncStatusModel ? syncStatusModel : defaultSyncStatus
-    property color accentColor: Style.ncBlue
+    property color accentColor: Style.brandAccent
     property var user: null
     property var activityListModel: null
 

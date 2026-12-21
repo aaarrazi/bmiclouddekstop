@@ -40,7 +40,7 @@ GridLayout {
     property FileDetails fileDetails: FileDetails {}
     property StackView rootStackView: StackView {}
     property bool backgroundsVisible: true
-    property color accentColor: Style.ncBlue
+    property color accentColor: Style.brandAccent
 
     property bool canCreateLinkShares: true
     property bool serverAllowsResharing: true
@@ -93,7 +93,7 @@ GridLayout {
             horizontalAlignment: Image.AlignHCenter
             fillMode: Image.PreserveAspectFit
 
-            source: imageItem.isAvatar ? root.avatarUrl : root.iconUrl + "/white"
+            source: imageItem.isAvatar ? root.avatarUrl : root.iconUrl + "/" + Style.brandDark
             sourceSize.width: imageItem.isAvatar ? root.iconSize : root.iconSize / 2
             sourceSize.height: imageItem.isAvatar ? root.iconSize : root.iconSize / 2
 

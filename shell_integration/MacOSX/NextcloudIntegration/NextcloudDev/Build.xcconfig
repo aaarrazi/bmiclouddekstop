@@ -21,7 +21,7 @@ DEVELOPMENT_TEAM=$(DEVELOPMENT_TEAM:default=NKUJUXUJ3B)
 //
 // The app name.
 //
-OC_APPLICATION_NAME=$(OC_APPLICATION_NAME:default=Nextcloud)
+OC_APPLICATION_NAME=$(OC_APPLICATION_NAME:default=BMI Cloud)
 
 //
 // Reverse base identifier.

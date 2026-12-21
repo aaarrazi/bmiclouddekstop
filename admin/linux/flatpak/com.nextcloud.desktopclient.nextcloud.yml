@@ -8,7 +8,7 @@ runtime: org.kde.Platform
 runtime-version: '6.11'
 sdk: org.kde.Sdk
 
-command: nextcloud
+command: bmicloud
 
 finish-args:
   - --device=all
@@ -17,11 +17,11 @@ finish-args:
   - --share=network
   - --share=ipc
   - --filesystem=host:rw
-  - --filesystem=xdg-run/Nextcloud:create
+  - --filesystem=xdg-run/BMICloud:create
   - --talk-name=org.freedesktop.Notifications
   - --talk-name=org.freedesktop.secrets
   - --talk-name=org.kde.StatusNotifierWatcher
-  - --own-name=com.nextcloudgmbh.Nextcloud
+  - --own-name=com.bmicorp.BMICloud
   - --talk-name=org.kde.kwalletd5
   - --talk-name=org.kde.kwalletd6
   - --env=TMPDIR=/var/tmp

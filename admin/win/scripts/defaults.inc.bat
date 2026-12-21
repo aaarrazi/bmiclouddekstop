@@ -20,9 +20,9 @@ Rem            If you intend to modify or specify them outside, keep the scheme!
 Rem ********************************************************************************************
 Rem Branding options
 
-if "%APP_NAME%" == ""                       set "APP_NAME=Nextcloud"
-if "%APP_NAME_SANITIZED%" == ""             set "APP_NAME_SANITIZED=Nextcloud"
-if "%APPLICATION_NAME%" == ""               set "APPLICATION_NAME=Nextcloud Files Client"
+if "%APP_NAME%" == ""                       set "APP_NAME=BMICloud"
+if "%APP_NAME_SANITIZED%" == ""             set "APP_NAME_SANITIZED=bmicloud"
+if "%APPLICATION_NAME%" == ""               set "APPLICATION_NAME=BMI Cloud"
 
 if "%USE_BRANDING%" == ""                   set "USE_BRANDING=0"
 if "%BUILD_TYPE%" == ""                     set "BUILD_TYPE=RelWithDebInfo"
@@ -115,7 +115,7 @@ Rem Code Signing Options: 1 = enable (default), 0 = disable
 if "%USE_CODE_SIGNING%" == ""               set "USE_CODE_SIGNING=1"
 
 Rem Vendor Name: Used for signing, also used by the installer
-if "%APPLICATION_VENDOR%" == ""             set "APPLICATION_VENDOR=Nextcloud GmbH"
+if "%APPLICATION_VENDOR%" == ""             set "APPLICATION_VENDOR=BMI CORP."
 
 Rem PFX Key and Password - it may be a good idea to set the password outside (environment variables)
 if "%CERTIFICATE_FILENAME%" == ""           set "CERTIFICATE_FILENAME="

@@ -14,7 +14,7 @@ import "../common"
 NCContextMenuTextField {
     id: root
 
-    readonly property color accentColor: Style.ncBlue
+    readonly property color accentColor: Style.brandAccent
     readonly property color secondaryColor: palette.placeholderText
     readonly property alias submitButton: submitButton
     property bool validInput: true
@@ -36,7 +36,7 @@ NCContextMenuTextField {
         background: null
         flat: true
         icon.source: "image://svgimage-custom-color/confirm.svg" + "/" + root.secondaryColor
-        icon.color: hovered && enabled ? UserModel.currentUser.accentColor : root.secondaryColor
+        icon.color: hovered && enabled ? root.accentColor : root.secondaryColor
 
         enabled: root.text !== "" && root.validInput
 

@@ -82,7 +82,7 @@ ColumnLayout {
             radius: Style.mediumRoundedButtonRadius
             color: palette.base
             border.width: Style.normalBorderWidth
-            border.color: searchField.activeFocus ? Style.ncBlue : palette.dark
+            border.color: searchField.activeFocus ? Style.brandAccent : palette.dark
         }
     }
 
@@ -105,7 +105,7 @@ ColumnLayout {
             height: headerLayout.height
 
             background: Rectangle {
-                color: palette.highlight
+                color: Style.wizardSelectedBackground
                 visible: ListView.isCurrentItem ||
                          headerDelegate.highlighted ||
                          headerDelegate.checked ||
@@ -167,7 +167,7 @@ ColumnLayout {
                 height: metrics.height * 2
 
                 background: Rectangle {
-                    color: palette.highlight
+                    color: Style.wizardSelectedBackground
                     visible: ListView.isCurrentItem || emojiDelegate.highlighted || emojiDelegate.checked || emojiDelegate.down || emojiDelegate.hovered
                     radius: Style.slightlyRoundedButtonRadius
                 }

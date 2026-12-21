@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <component type="desktop-application">
   <id>com.nextcloud.desktopclient.nextcloud</id>
-  <name>Nextcloud Desktop Client</name>
+  <name>BMI Cloud Desktop Client</name>
   <project_license>GPL-2.0+</project_license>
   <summary>Sync and collaborate on your desktop or laptop</summary>
   <metadata_license>CC0-1.0</metadata_license>
-  <developer id="com.nextcloud">
-    <name>Nextcloud GmbH</name>
+  <developer id="com.bmicorp">
+    <name>BMI CORP.</name>
   </developer>
   <description>
-    <p>The Nextcloud desktop client keeps photos and documents always up to date, enabling you to work like you always did.
+    <p>The BMI Cloud desktop client keeps photos and documents always up to date, enabling you to work like you always did.
 Any file you add, modify or delete in the synced folders on your desktop or laptop will show up, change or disappear on the server and all other connected devices.</p>
   </description>
   <launchable type="desktop-id">com.nextcloud.desktopclient.nextcloud.desktop</launchable>
@@ -20,8 +20,8 @@ Any file you add, modify or delete in the synced folders on your desktop or lapt
     </screenshot>
   </screenshots>
   <branding>
-    <color type="primary" scheme_preference="light">#0082c9</color>
-    <color type="primary" scheme_preference="dark">#0082c9</color>
+    <color type="primary" scheme_preference="light">#FFFFFF</color>
+    <color type="primary" scheme_preference="dark">#2E2925</color>
   </branding>
   <url type="homepage">https://nextcloud.com</url>
   <url type="bugtracker">https://github.com/nextcloud/desktop/issues</url>

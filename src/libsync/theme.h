@@ -580,18 +580,18 @@ public:
     static void replaceLinkColorString(QString &linkString, const QColor &newColor);
 
     /**
-     * @brief Creates a colour-aware icon based on the specified palette's base colour.
+     * @brief Creates a colour-aware icon tinted with the specified palette's text colours.
      *
-     * @return QIcon, colour-aware (inverted on dark backgrounds).
+     * @return QIcon using the palette text colour normally and the highlighted text colour when selected.
      *
      * 2019/12/09: Moved here from SettingsDialog.
      */
     static QIcon createColorAwareIcon(const QString &name, const QPalette &palette);
 
     /**
-     * @brief Creates a colour-aware icon based on the app palette's base colour (Dark-/Light-Mode switching).
+     * @brief Creates a colour-aware icon tinted with the app palette's text colours.
      *
-     * @return QIcon, colour-aware (inverted on dark backgrounds).
+     * @return QIcon using the palette text colour normally and the highlighted text colour when selected.
      *
      * 2019/12/09: Moved here from SettingsDialog.
      */
@@ -627,6 +627,8 @@ public:
     [[nodiscard]] bool disableVirtualFilesSyncFolder() const;
 
     static QColor defaultColor();
+    static QColor brandAccentColor();
+    static void applyBrandPalette(QPalette &palette);
 
     [[nodiscard]] QColor destructiveActionTextColor() const;
 

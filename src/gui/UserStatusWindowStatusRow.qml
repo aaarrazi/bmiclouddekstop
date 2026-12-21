@@ -31,8 +31,8 @@ BasicControls.Button {
         radius: 8
         color: root.hovered ? Style.wizardSelectedBackground : Style.wizardRowBackground
         border.width: root.selected || root.activeFocus ? 2 : 0
-        border.color: root.selected ? Style.ncBlue
-            : root.activeFocus ? Style.ncBlue
+        border.color: root.selected ? Style.brandAccent
+            : root.activeFocus ? Style.brandAccent
             : "transparent"
     }
 

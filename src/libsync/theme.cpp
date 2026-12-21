@@ -89,6 +89,8 @@ bool isWindows11OrGreater() {
 
 namespace OCC {
 
+using namespace Qt::StringLiterals;
+
 Q_LOGGING_CATEGORY(lcTheme, "nextcloud.gui.theme", QtInfoMsg)
 
 Theme *Theme::_instance = nullptr;
@@ -421,39 +423,7 @@ Theme::Theme()
     : QObject(nullptr)
 {
 #if defined(Q_OS_WIN)
-    // Windows does not provide a dark theme for Win32 apps so let's come up with a palette
-    // Credit to https://github.com/Jorgen-VikingGod/Qt-Frameless-Window-DarkStyle
-    reserveDarkPalette.setColor(QPalette::WindowText, Qt::white);
-    reserveDarkPalette.setColor(QPalette::Button, QColor(127, 127, 127));
-    reserveDarkPalette.setColor(QPalette::Light, QColor(20, 20, 20));
-    reserveDarkPalette.setColor(QPalette::Midlight, QColor(78, 78, 78));
-    reserveDarkPalette.setColor(QPalette::Dark, QColor(191, 191, 191));
-    reserveDarkPalette.setColor(QPalette::Mid, QColor(95, 95, 95));
-    reserveDarkPalette.setColor(QPalette::Text, Qt::white);
-    reserveDarkPalette.setColor(QPalette::BrightText, Qt::red);
-    reserveDarkPalette.setColor(QPalette::ButtonText, Qt::white);
-    reserveDarkPalette.setColor(QPalette::Base, QColor(42, 42, 42));
-    reserveDarkPalette.setColor(QPalette::Window, QColor(53, 53, 53));
-    reserveDarkPalette.setColor(QPalette::Shadow, QColor(20, 20, 20));
-    reserveDarkPalette.setColor(QPalette::Highlight, QColor(42, 130, 218));
-    reserveDarkPalette.setColor(QPalette::HighlightedText, Qt::white);
-    reserveDarkPalette.setColor(QPalette::Link, QColor(42, 130, 218));
-    reserveDarkPalette.setColor(QPalette::LinkVisited, QColor(42, 130, 218));
-    reserveDarkPalette.setColor(QPalette::AlternateBase, QColor(66, 66, 66));
-    reserveDarkPalette.setColor(QPalette::NoRole, QColor(127, 127, 127));
-    reserveDarkPalette.setColor(QPalette::ToolTipBase, Qt::white);
-    reserveDarkPalette.setColor(QPalette::ToolTipText, QColor(53, 53, 53));
-    reserveDarkPalette.setColor(QPalette::PlaceholderText, QColor(44, 44, 44));
-    reserveDarkPalette.setColor(QPalette::Accent, QColor(127, 127, 200));
-
-    reserveDarkPalette.setColor(QPalette::Disabled, QPalette::Text, QColor(127, 127, 127));
-    reserveDarkPalette.setColor(QPalette::Disabled, QPalette::ButtonText,
-                                QColor(127, 127, 127));
-    reserveDarkPalette.setColor(QPalette::Disabled, QPalette::Highlight, QColor(80, 80, 80));
-    reserveDarkPalette.setColor(QPalette::Disabled, QPalette::HighlightedText,
-                                QColor(127, 127, 127));
-    reserveDarkPalette.setColor(QPalette::Disabled, QPalette::WindowText,
-                                QColor(127, 127, 127));
+    applyBrandPalette(reserveDarkPalette);
 #endif
 
     connectToPaletteSignal();
@@ -998,7 +968,7 @@ QColor Theme::settingsPanelColor(const QPalette &palette)
 
 QColor Theme::getBackgroundAwareLinkColor(const QColor &backgroundColor)
 {
-    return {(isDarkColor(backgroundColor) ? QColor(0x6193dc) : QGuiApplication::palette().color(QPalette::Link))};
+    return {isDarkColor(backgroundColor) ? brandAccentColor() : defaultColor()};
 }
 
 QColor Theme::getBackgroundAwareLinkColor()
@@ -1025,24 +995,28 @@ void Theme::replaceLinkColorString(QString &linkString, const QColor &newColor)
 QIcon Theme::createColorAwareIcon(const QString &name, const QPalette &palette)
 {
     QSvgRenderer renderer(name);
-    QImage img(64, 64, QImage::Format_ARGB32);
-    img.fill(Qt::GlobalColor::transparent);
-    QPainter imgPainter(&img);
-    QImage inverted(64, 64, QImage::Format_ARGB32);
-    inverted.fill(Qt::GlobalColor::transparent);
-    QPainter invPainter(&inverted);
+    QImage mask(64, 64, QImage::Format_ARGB32_Premultiplied);
+    mask.fill(Qt::GlobalColor::transparent);
+    QPainter painter(&mask);
+    renderer.render(&painter);
+    painter.end();
 
-    renderer.render(&imgPainter);
-    renderer.render(&invPainter);
+    const auto tinted = [&mask](const QColor &color) {
+        auto image = QImage(mask.size(), QImage::Format_ARGB32_Premultiplied);
+        image.fill(color);
+        QPainter imagePainter(&image);
+        imagePainter.setCompositionMode(QPainter::CompositionMode_DestinationIn);
+        imagePainter.drawImage(0, 0, mask);
+        imagePainter.end();
+        return image;
+    };
 
-    inverted.invertPixels(QImage::InvertRgb);
-
-    const auto defaultPixmap = Theme::isDarkColor(palette.color(QPalette::Base))
-        ? QPixmap::fromImage(inverted)
-        : QPixmap::fromImage(img);
-    const auto highlightedPixmap = Theme::isDarkColor(palette.color(QPalette::HighlightedText))
-        ? QPixmap::fromImage(img)
-        : QPixmap::fromImage(inverted);
+    auto defaultColor = palette.color(QPalette::Text);
+    if (isDarkColor(defaultColor) == isDarkColor(palette.color(QPalette::Base))) {
+        defaultColor = isDarkColor(palette.color(QPalette::Base)) ? QColor(Qt::white) : QColor(Qt::black);
+    }
+    const auto defaultPixmap = QPixmap::fromImage(tinted(defaultColor));
+    const auto highlightedPixmap = QPixmap::fromImage(tinted(palette.color(QPalette::HighlightedText)));
 
     QIcon icon;
     icon.addPixmap(defaultPixmap, QIcon::Normal, QIcon::Off);
@@ -1105,6 +1079,51 @@ QColor Theme::defaultColor()
     return QColor{NEXTCLOUD_BACKGROUND_COLOR};
 }
 
+QColor Theme::brandAccentColor()
+{
+    return QColor(QString::fromLatin1(APPLICATION_WIZARD_HEADER_TITLE_COLOR));
+}
+
+void Theme::applyBrandPalette(QPalette &palette)
+{
+    const auto brandDark = defaultColor();
+    const auto brandAccent = brandAccentColor();
+    const auto fieldBackground = QColor(u"#241F1C"_s);
+    const auto raisedBackground = QColor(u"#3A332D"_s);
+    const auto pressedBackground = QColor(u"#4A4139"_s);
+    const auto borderColor = QColor(u"#9B9691"_s);
+
+    palette.setColor(QPalette::Window, brandDark);
+    palette.setColor(QPalette::WindowText, brandAccent);
+    palette.setColor(QPalette::Base, fieldBackground);
+    palette.setColor(QPalette::AlternateBase, raisedBackground);
+    palette.setColor(QPalette::Text, brandAccent);
+    palette.setColor(QPalette::Button, raisedBackground);
+    palette.setColor(QPalette::ButtonText, brandAccent);
+    palette.setColor(QPalette::BrightText, brandAccent);
+    palette.setColor(QPalette::ToolTipBase, fieldBackground);
+    palette.setColor(QPalette::ToolTipText, brandAccent);
+    auto placeholder = brandAccent;
+    placeholder.setAlpha(128);
+    palette.setColor(QPalette::PlaceholderText, placeholder);
+    palette.setColor(QPalette::Highlight, brandAccent);
+    palette.setColor(QPalette::HighlightedText, brandDark);
+    palette.setColor(QPalette::Link, brandAccent);
+    palette.setColor(QPalette::LinkVisited, brandAccent);
+    palette.setColor(QPalette::Accent, brandAccent);
+    palette.setColor(QPalette::Light, pressedBackground);
+    palette.setColor(QPalette::Midlight, QColor(u"#5C5650"_s));
+    palette.setColor(QPalette::Mid, QColor(u"#8A847E"_s));
+    palette.setColor(QPalette::Dark, borderColor);
+    palette.setColor(QPalette::Shadow, Qt::black);
+
+    palette.setColor(QPalette::Disabled, QPalette::Text, borderColor);
+    palette.setColor(QPalette::Disabled, QPalette::WindowText, borderColor);
+    palette.setColor(QPalette::Disabled, QPalette::ButtonText, borderColor);
+    palette.setColor(QPalette::Disabled, QPalette::Highlight, QColor(u"#5C5650"_s));
+    palette.setColor(QPalette::Disabled, QPalette::HighlightedText, brandDark);
+}
+
 QColor Theme::destructiveActionTextColor() const
 {
     return destructiveActionColor(darkMode(), darkDestructiveActionTextColor, lightDestructiveActionTextColor);
@@ -1156,30 +1175,8 @@ QVariantMap Theme::systemPalette() const
 bool Theme::darkMode() const
 {
     connectToPaletteSignal();
-    const auto isDarkFromStyle = [] {
-        switch (qGuiApp->styleHints()->colorScheme())
-        {
-        case Qt::ColorScheme::Dark:
-            return true;
-        case Qt::ColorScheme::Light:
-            return false;
-        case Qt::ColorScheme::Unknown:
-            return Theme::isDarkColor(QGuiApplication::palette().window().color());
-        }
-
-        return false;
-    };
-
-#ifdef Q_OS_WIN
-    static const auto darkModeSubkey = QStringLiteral("Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize");
-    if (!isWindows11OrGreater() && Utility::registryKeyExists(HKEY_CURRENT_USER, darkModeSubkey)) {
-        if (const auto keyVariant = Utility::registryGetKeyValue(HKEY_CURRENT_USER, darkModeSubkey, QStringLiteral("AppsUseLightTheme"));
-            keyVariant.isValid() && !keyVariant.toBool()) {
-            return true;
-        }
-    }
-#endif
-    return isDarkFromStyle();
+    // The branded palette is always dark, independent of the system colour scheme.
+    return true;
 }
 
 bool Theme::displayLegacyImportDialog() const

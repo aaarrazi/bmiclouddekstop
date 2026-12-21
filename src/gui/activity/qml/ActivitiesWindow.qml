@@ -73,7 +73,7 @@ WizardStyledWindow {
             id: syncStatus
 
             Layout.fillWidth: true
-            accentColor: root.account ? root.account.accentColor : Style.accentColor
+            accentColor: Style.accentColor
             syncStatusModel: root.syncStatusModel
             user: root.activityUser
             activityListModel: root.activityModel
@@ -95,7 +95,7 @@ WizardStyledWindow {
 
                 anchors.fill: parent
                 activeFocusOnTab: true
-                accentColor: root.account ? root.account.accentColor : Style.accentColor
+                accentColor: Style.accentColor
                 model: root.activityModel
                 onOpenFile: Qt.openUrlExternally(filePath)
                 onActivityItemClicked: {

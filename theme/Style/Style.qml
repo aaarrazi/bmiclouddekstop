@@ -10,55 +10,59 @@ QtObject {
     readonly property int pixelSize: fontMetrics.font.pixelSize
     readonly property bool darkMode: Theme.darkMode
 
+    // Brand colors: #2E2925 (dark) and #FFFFFF (white accent). Derived shades keep contrast for states.
+    readonly property color brandDark: "#2E2925"
+    readonly property color brandAccent: "#FFFFFF"
+    readonly property color brandAccentPressed: "#D9D9D9"
+
     // Colors
     readonly property color ncBlue: Theme.wizardHeaderBackgroundColor
     readonly property color ncHeaderTextColor: Theme.wizardHeaderTitleColor
-    readonly property color accentColor: UserModel.currentUser ? UserModel.currentUser.accentColor : ncBlue
+    readonly property color accentColor: brandAccent
 
-    readonly property color currentUserHeaderColor: UserModel.currentUser ? UserModel.currentUser.headerColor : ncBlue
-    readonly property color currentUserHeaderTextColor: UserModel.currentUser ? UserModel.currentUser.headerTextColor : ncHeaderTextColor
-    readonly property color adjustedCurrentUserHeaderColor: Theme.darkMode ? Qt.lighter(currentUserHeaderColor, 2)
-                                                                           : Qt.darker(currentUserHeaderColor, 1.5)
+    readonly property color currentUserHeaderColor: brandDark
+    readonly property color currentUserHeaderTextColor: brandAccent
+    readonly property color adjustedCurrentUserHeaderColor: brandAccent
 
     // Account wizard colors
-    readonly property color wizardWindowBackground: darkMode ? "#202124" : "#ffffff"
-    readonly property color wizardPrimaryText: darkMode ? "#f1f3f4" : "#111111"
-    readonly property color wizardSecondaryText: darkMode ? Qt.rgba(1, 1, 1, 0.68) : Qt.rgba(0, 0, 0, 0.62)
-    readonly property color wizardPlaceholderText: darkMode ? Qt.rgba(1, 1, 1, 0.50) : Qt.rgba(0, 0, 0, 0.50)
-    readonly property color wizardDisabledText: "#8a949c"
-    readonly property color wizardFieldBackground: darkMode ? "#292a2d" : "#ffffff"
-    readonly property color wizardFieldBorder: darkMode ? Qt.rgba(1, 1, 1, 0.24) : Qt.rgba(0, 0, 0, 0.24)
-    readonly property color wizardRowBackground: darkMode ? "#292d30" : "#f5f8fa"
-    readonly property color wizardRowBorder: darkMode ? "#3c454c" : "#e1e8ee"
-    readonly property color wizardRowDisabledBackground: darkMode ? "#252729" : "#fafafa"
-    readonly property color wizardRowDisabledBorder: darkMode ? "#343a3f" : "#edf1f4"
-    readonly property color wizardSelectedBackground: darkMode ? "#263b4a" : "#eef5fb"
-    readonly property color wizardSelectedBorder: darkMode ? "#365b73" : "#d8e7f1"
-    readonly property color wizardRadioAccent: darkMode ? "#4da3d4" : "#0076b5"
-    readonly property color wizardRadioDisabled: darkMode ? "#65727a" : "#b7c0c7"
-    readonly property color wizardSecondaryButtonBackground: darkMode ? "#303b43" : "#e7eef4"
-    readonly property color wizardSecondaryButtonPressed: darkMode ? "#394852" : "#dce8f0"
-    readonly property color wizardSecondaryButtonBorder: darkMode ? "#4a5963" : "#d5e0e7"
-    readonly property color wizardDisabledButtonBackground: darkMode ? "#292f33" : "#eef3f7"
-    readonly property color wizardDisabledButtonBorder: darkMode ? "#39434a" : "#dde7ee"
-    readonly property color wizardPrimaryButtonBackground: "#2b659a"
-    readonly property color wizardPrimaryButtonPressed: "#245783"
-    readonly property color wizardWarningBorder: darkMode ? "#d99832" : "#b36b00"
-    readonly property color wizardWarningText: darkMode ? "#f2b84b" : "#8a5200"
-    readonly property color wizardErrorBorder: darkMode ? "#e06c75" : "#d84b4b"
-    readonly property color wizardErrorText: darkMode ? "#ff7b86" : "#b00020"
-    readonly property color wizardAvatarPlaceholder: darkMode ? "#3b464d" : "#dfe8ee"
-    readonly property color wizardSelectedText: "#ffffff"
-    readonly property color listItemHoverBackground: darkMode ? "#3a3a3a" : "#f2f2f2"
+    readonly property color wizardWindowBackground: brandDark
+    readonly property color wizardPrimaryText: brandAccent
+    readonly property color wizardSecondaryText: Qt.rgba(1, 1, 1, 0.72)
+    readonly property color wizardPlaceholderText: Qt.rgba(1, 1, 1, 0.50)
+    readonly property color wizardDisabledText: "#9B9691"
+    readonly property color wizardFieldBackground: "#241F1C"
+    readonly property color wizardFieldBorder: Qt.rgba(1, 1, 1, 0.30)
+    readonly property color wizardRowBackground: "#3A332D"
+    readonly property color wizardRowBorder: Qt.rgba(1, 1, 1, 0.18)
+    readonly property color wizardRowDisabledBackground: "#2A2521"
+    readonly property color wizardRowDisabledBorder: Qt.rgba(1, 1, 1, 0.10)
+    readonly property color wizardSelectedBackground: Qt.rgba(1, 1, 1, 0.18)
+    readonly property color wizardSelectedBorder: brandAccent
+    readonly property color wizardRadioAccent: brandAccent
+    readonly property color wizardRadioDisabled: "#7A7672"
+    readonly property color wizardSecondaryButtonBackground: "#3A332D"
+    readonly property color wizardSecondaryButtonPressed: "#4A4139"
+    readonly property color wizardSecondaryButtonBorder: Qt.rgba(1, 1, 1, 0.35)
+    readonly property color wizardDisabledButtonBackground: "#2A2521"
+    readonly property color wizardDisabledButtonBorder: Qt.rgba(1, 1, 1, 0.12)
+    readonly property color wizardPrimaryButtonBackground: brandAccent
+    readonly property color wizardPrimaryButtonPressed: brandAccentPressed
+    readonly property color wizardWarningBorder: brandAccent
+    readonly property color wizardWarningText: brandAccent
+    readonly property color wizardErrorBorder: "#E06C75"
+    readonly property color wizardErrorText: "#FF8A95"
+    readonly property color wizardAvatarPlaceholder: "#3A332D"
+    readonly property color wizardSelectedText: brandDark
+    readonly property color listItemHoverBackground: "#3A332D"
 
     // ErrorBox colors
     readonly property color errorBoxBackgroundColor: Qt.rgba(0.89, 0.18, 0.18, 1)
     readonly property int errorBoxStripeWidth: 4
 
     // InfoBox colors
-    readonly property color infoBoxBackgroundColor: Qt.rgba(0, 0.51, 0.79, 0.1)
+    readonly property color infoBoxBackgroundColor: Qt.rgba(1, 1, 1, 0.14)
     readonly property int infoBoxBorderWidth: 1
-    readonly property color infoBoxBorderColor: Qt.rgba(0, 0.51, 0.79, 1)
+    readonly property color infoBoxBorderColor: brandAccent
 
     // Fonts
     // We are using pixel size because this is cross platform comparable, point size isn't
@@ -176,8 +180,8 @@ QtObject {
     // Assistant
     readonly property int assistantWindowWidth: searchWindowWidth
     readonly property int assistantWindowHeight: searchWindowHeight
-    readonly property color assistantSelectionGradientStart: "#40519a"
-    readonly property color assistantSelectionGradientEnd: "#a84fc4"
+    readonly property color assistantSelectionGradientStart: brandAccent
+    readonly property color assistantSelectionGradientEnd: brandAccentPressed
     readonly property int assistantTaskTypeSelectorHeight: 42
     readonly property int assistantConversationPickerLeftPadding: wizardSectionSpacing
     readonly property int assistantConversationPickerRightPadding: standardPrimaryButtonHeight

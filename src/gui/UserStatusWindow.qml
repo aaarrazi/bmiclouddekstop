@@ -324,7 +324,7 @@ WizardStyledWindow {
                             radius: Style.mediumRoundedButtonRadius
                             color: Style.wizardFieldBackground
                             border.width: Style.normalBorderWidth
-                            border.color: clearAtComboBox.activeFocus ? Style.ncBlue : Style.wizardFieldBorder
+                            border.color: clearAtComboBox.activeFocus ? Style.brandAccent : Style.wizardFieldBorder
                         }
                     }
                 }

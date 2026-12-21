@@ -54,7 +54,7 @@ ComboBox {
         color: Style.wizardFieldBackground
         border.width: Style.normalBorderWidth
         border.color: root.activeFocus || root.popup.visible
-            ? Style.ncBlue
+            ? Style.brandAccent
             : Style.wizardFieldBorder
     }
 

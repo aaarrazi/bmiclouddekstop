@@ -109,7 +109,7 @@ ColumnLayout {
                     color: Style.wizardFieldBackground
                     border.width: Style.normalBorderWidth
                     border.color: serverSelector.activeFocus || serverSelector.popup.visible
-                                  ? Style.ncBlue
+                                  ? Style.brandAccent
                                   : Style.wizardFieldBorder
                 }
 
@@ -137,7 +137,7 @@ ColumnLayout {
                         radius: 6
                         color: {
                             if (serverSelector.currentIndex === serverDelegate.index) {
-                                return Style.ncBlue
+                                return Style.brandAccent
                             }
                             if (serverDelegate.highlighted) {
                                 return Style.wizardSecondaryButtonBackground

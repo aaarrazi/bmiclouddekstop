@@ -39,7 +39,7 @@ ItemDelegate {
         radius: Style.mediumRoundedButtonRadius
         color: {
             if (root.selected) {
-                return Style.ncBlue
+                return Style.brandAccent
             }
             if (root.highlighted) {
                 return Style.wizardSecondaryButtonBackground

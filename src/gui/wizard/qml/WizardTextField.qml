@@ -20,7 +20,7 @@ NCContextMenuTextField {
     font.pixelSize: Style.pixelSize + 3
     color: Style.wizardPrimaryText
     placeholderTextColor: Style.wizardPlaceholderText
-    selectionColor: Style.ncBlue
+    selectionColor: Style.brandAccent
     selectedTextColor: Style.wizardSelectedText
     Accessible.role: Accessible.EditableText
     Accessible.name: placeholderText
@@ -29,6 +29,6 @@ NCContextMenuTextField {
         radius: 8
         color: Style.wizardFieldBackground
         border.width: 1
-        border.color: root.activeFocus ? Style.ncBlue : Style.wizardFieldBorder
+        border.color: root.activeFocus ? Style.brandAccent : Style.wizardFieldBorder
     }
 }

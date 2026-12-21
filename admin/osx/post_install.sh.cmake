@@ -14,7 +14,7 @@
 # failed registration is recognisable from installer logs users provide.
 APPEX="/Applications/@APPLICATION_NAME@.app/Contents/PlugIns/FinderSyncExt.appex/"
 EXT_ID="@APPLICATION_REV_DOMAIN@.FinderSyncExt"
-LOG_PREFIX="Nextcloud FinderSync:"
+LOG_PREFIX="@APPLICATION_NAME@ FinderSync:"
 
 CONSOLE_USER=$(stat -f%Su /dev/console 2>/dev/null)
 CONSOLE_UID=$(id -u "$CONSOLE_USER" 2>/dev/null)

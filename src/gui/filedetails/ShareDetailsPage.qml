@@ -35,7 +35,7 @@ Page {
     signal setNote(string note)
 
     property bool backgroundsVisible: true
-    property color accentColor: Style.ncBlue
+    property color accentColor: Style.brandAccent
 
     property FileDetails fileDetails: FileDetails {}
     property var shareModelData: ({})

@@ -145,6 +145,7 @@ private:
     [[nodiscard]] QStringList summarizeCommandLineOptions() const;
 
     void handleUriFromOptions();
+    void applyBrandPalette();
 
     AccountManager::AccountsRestoreResult restoreLegacyAccount();
     void setupConfigFile();
@@ -172,6 +173,7 @@ private:
     std::unique_ptr<SingleInstanceService> _singleInstanceService;
 
     Theme *_theme;
+    bool _applyingBrandPalette = false;
 
     bool _helpOnly = false;
     bool _versionOnly = false;

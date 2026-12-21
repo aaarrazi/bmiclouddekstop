@@ -120,6 +120,21 @@ SPDX-FileCopyrightText = "2018-2025 Google LLC"
 SPDX-License-Identifier = "Apache-2.0"
 
 [[annotations]]
+path = [
+    "theme/bmicloud.VisualElementsManifest.xml",
+    "theme/colored/BMICloud-icon.svg",
+    "theme/colored/BMICloud-w10startmenu.svg",
+    "theme/colored/icons/BMICloud-icon-win-folder.svg",
+    "theme/colored/AppIcon.icon/Assets/BMICloud-logo.svg",
+    "theme/colored/*-BMICloud-icon.png",
+    "theme/colored/*-BMICloud-w10startmenu.png",
+    "theme/colored/*-com.nextcloud.desktopclient.nextcloud-icon.png"
+]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 BMI CORP."
+SPDX-License-Identifier = "GPL-2.0-or-later"
+
+[[annotations]]
 path = ["theme/security.svg", "theme/file-clock-outline.svg"]
 precedence = "aggregate"
 SPDX-FileCopyrightText = "Material Design Authors"

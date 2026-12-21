@@ -3,13 +3,13 @@
         "color": {
             "documentation-intro-eyebrow": "rgba(255, 255, 255, 0.6)",
             "documentation-intro-figure": "white",
-            "documentation-intro-fill": "#0082c9",
+            "documentation-intro-fill": "#2E2925",
             "documentation-intro-title": "white",
             "fill": {
                 "dark": "#181818",
                 "light": "white"
             },
-            "link": "#0082c9",
+            "link": "#FFFFFF",
             "text": {
                 "dark": "#D8D8D8",
                 "light": "#222222"

@@ -63,6 +63,17 @@ ApplicationWindow {
     palette.active.buttonText:   Style.wizardPrimaryText
     palette.inactive.buttonText: Style.wizardPrimaryText
     palette.disabled.buttonText: Style.wizardDisabledText
+    palette.highlight: Style.brandAccent
+    palette.highlightedText: Style.brandDark
+    palette.brightText: Style.brandAccent
+    palette.dark: Style.wizardDisabledText
+    palette.light: Style.wizardSecondaryButtonPressed
+    palette.midlight: Style.wizardRowBackground
+    palette.shadow: "#000000"
+    palette.link: Style.brandAccent
+    palette.linkVisited: Style.brandAccent
+    palette.toolTipBase: Style.wizardRowBackground
+    palette.toolTipText: Style.wizardPrimaryText
 
     Shortcut {
         sequences: [StandardKey.Close, StandardKey.Cancel]

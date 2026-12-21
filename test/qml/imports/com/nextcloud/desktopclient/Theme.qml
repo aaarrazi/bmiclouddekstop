@@ -10,9 +10,9 @@ import QtQuick
 QtObject {
     property bool wizardHideSelfHostButton: false
     property bool wizardHideSignupButton: false
-    readonly property bool darkMode: false
-    readonly property color wizardHeaderBackgroundColor: "#0082c9"
-    readonly property color wizardHeaderTitleColor: "#ffffff"
+    readonly property bool darkMode: true
+    readonly property color wizardHeaderBackgroundColor: "#2E2925"
+    readonly property color wizardHeaderTitleColor: "#FFFFFF"
     readonly property url stateOnlineImageSource: ""
     readonly property url stateOfflineImageSource: ""
 }

@@ -63,6 +63,7 @@
 #include <QPushButton>
 #include <QAbstractButton>
 #include <QFileOpenEvent>
+#include <QPalette>
 
 #include <iostream>
 
@@ -254,6 +255,7 @@ Application::Application(int &argc, char **argv, StartupMode startupMode)
     , _theme(Theme::instance())
 {
     _startedAt.start();
+    applyBrandPalette();
 
 #ifdef Q_OS_WIN
     // Ensure OpenSSL config file is only loaded from app directory
@@ -1488,6 +1490,21 @@ void Application::tryTrayAgain()
     _gui->hideAndShowTray();
 }
 
+void Application::applyBrandPalette()
+{
+    if (_applyingBrandPalette) {
+        return;
+    }
+    _applyingBrandPalette = true;
+
+    auto palette = QApplication::palette();
+    Theme::applyBrandPalette(palette);
+    if (palette != QApplication::palette()) {
+        QApplication::setPalette(palette);
+    }
+    _applyingBrandPalette = false;
+}
+
 bool Application::event(QEvent *event)
 {
     if (event->type() == QEvent::FileOpen) {
@@ -1513,6 +1530,9 @@ bool Application::event(QEvent *event)
             showHint(errorParsingLocalFileEditingUrl.toStdString());
         }
     } else if (event->type() == QEvent::ApplicationPaletteChange) {
+        if (!_applyingBrandPalette) {
+            applyBrandPalette();
+        }
         qCInfo(lcApplication) << "application palette changed";
         Q_EMIT systemPaletteChanged();
     } else if (event->type() == QEvent::Quit) {

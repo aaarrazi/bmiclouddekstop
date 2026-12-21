@@ -85,14 +85,19 @@ private:
         return color.alpha() >= opaqueAlpha && color.lightness() >= whiteLightness;
     }
 
+    static bool isBrandDark(const QColor &color)
+    {
+        return color.alpha() >= opaqueAlpha && color.red() < 80 && color.green() < 80 && color.blue() < 80;
+    }
+
     static bool isDark(const QColor &color)
     {
         return color.alpha() >= opaqueAlpha && color.lightness() <= darkLightness;
     }
 
-    static bool isBlue(const QColor &color)
+    static bool isGold(const QColor &color)
     {
-        return color.alpha() >= opaqueAlpha && color.blue() > color.red() && color.blue() > color.green();
+        return color.alpha() >= opaqueAlpha && color.red() > color.blue() && color.green() > color.blue() && color.red() - color.blue() > 40;
     }
 
     static bool isYellow(const QColor &color)
@@ -198,19 +203,15 @@ private Q_SLOTS:
     {
         // The image is as large as the viewBox of the icon, so a position here is a position in the SVG file.
         constexpr auto viewBoxSize = 1024;
-        const auto middleRing = QPoint(512, 390);
-        const auto leftRing = QPoint(292, 442);
-        const auto rightRing = QPoint(732, 442);
-        const auto middleRingHole = QPoint(512, 512);
+        const auto starCenter = QPoint(512, 370);
+        const auto background = QPoint(170, 512);
         const auto outsideOfIcon = QPoint(16, 16);
 
         const auto image = render(themePath(u"colored/Nextcloud-macOS-icon.svg"_s), viewBoxSize);
         QVERIFY(!image.isNull());
 
-        QVERIFY2(isWhite(image.pixelColor(middleRing)), "the middle ring of the logo must be white");
-        QVERIFY2(isWhite(image.pixelColor(leftRing)), "the left ring of the logo must be white");
-        QVERIFY2(isWhite(image.pixelColor(rightRing)), "the right ring of the logo must be white");
-        QVERIFY2(isBlue(image.pixelColor(middleRingHole)), "the background must show through the middle ring");
+        QVERIFY2(isGold(image.pixelColor(starCenter)), "the star of the logo must be gold");
+        QVERIFY2(isBrandDark(image.pixelColor(background)), "the background must use the dark brand color");
         QCOMPARE(image.pixelColor(outsideOfIcon).alpha(), 0);
     }
 
@@ -245,11 +246,11 @@ private Q_SLOTS:
         // The image is as large as the viewBox of the icon, so a position here is a position in the SVG file.
         constexpr auto viewBoxSize = 300;
         const auto folderBack = QPoint(150, 60);
-        const auto logoRing = QPoint(187, 183);
-        const auto logoBackground = QPoint(187, 203);
+        const auto starCenter = QPoint(187, 183);
+        const auto logoBackdrop = QPoint(130, 203);
         const auto besideFolder = QPoint(240, 160);
 
-        const auto image = render(themePath(u"colored/icons/Nextcloud-icon-win-folder.svg"_s), viewBoxSize);
+        const auto image = render(themePath(u"colored/icons/BMICloud-icon-win-folder.svg"_s), viewBoxSize);
         QVERIFY(!image.isNull());
 
         // No part of the icon is dark, but Qt Svg draws the content of a <clipPath> as a black shape.
@@ -265,8 +266,8 @@ private Q_SLOTS:
 
         QCOMPARE(darkPixels, 0);
         QVERIFY2(isYellow(image.pixelColor(folderBack)), "the back of the folder must be yellow");
-        QVERIFY2(isWhite(image.pixelColor(logoRing)), "the logo must be white");
-        QVERIFY2(isBlue(image.pixelColor(logoBackground)), "the logo must sit on a blue disc");
+        QVERIFY2(isGold(image.pixelColor(starCenter)), "the star of the logo must be gold");
+        QVERIFY2(isWhite(image.pixelColor(logoBackdrop)), "the logo must sit on a white disc");
         QCOMPARE(image.pixelColor(besideFolder).alpha(), 0);
     }
 };

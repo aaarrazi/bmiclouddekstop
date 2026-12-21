@@ -48,7 +48,7 @@ BasicControls.ComboBox {
         color: Style.wizardFieldBackground
         border.width: 1
         border.color: root.activeFocus || root.popup.visible
-            ? Style.ncBlue
+            ? Style.brandAccent
             : Style.wizardFieldBorder
     }
 
@@ -77,7 +77,7 @@ BasicControls.ComboBox {
             radius: 6
             color: {
                 if (root.currentIndex === delegateItem.index) {
-                    return Style.ncBlue
+                    return Style.brandAccent
                 }
                 if (delegateItem.highlighted) {
                     return Style.wizardSecondaryButtonBackground

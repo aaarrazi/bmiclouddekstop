@@ -8,9 +8,9 @@ pragma Singleton
 import QtQuick
 
 QtObject {
-    readonly property bool darkMode: false
-    readonly property color wizardHeaderBackgroundColor: "#0082c9"
-    readonly property color wizardHeaderTitleColor: "#ffffff"
+    readonly property bool darkMode: true
+    readonly property color wizardHeaderBackgroundColor: "#2E2925"
+    readonly property color wizardHeaderTitleColor: "#FFFFFF"
     readonly property string stateOfflineImageSource: ""
     readonly property string stateOnlineImageSource: ""
 }

@@ -11,7 +11,7 @@ import Style
 BasicControls.ProgressBar {
     id: control
 
-    property color fillColor: Style.ncBlue
+    property color fillColor: Style.brandAccent
 
     background: Rectangle {
         implicitWidth: Style.progressBarWidth

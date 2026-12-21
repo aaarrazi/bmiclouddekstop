@@ -35,7 +35,7 @@ struct Build: AsyncParsableCommand {
     var buildType: String?
     
     @Option(name: [.long], help: "The application's branded name.")
-    var appName = "Nextcloud"
+    var appName = "BMI Cloud"
 
     @Option(name: [.long], help: "Sparkle release.")
     var sparkleRelease = SparkleRepository.defaultRelease
@@ -305,7 +305,7 @@ struct Build: AsyncParsableCommand {
         craftOptions.append("\(craftBlueprintName).devMode=\(dev ? "True" : "False")")
 
         if dev {
-            appName += "Dev"
+            appName += " Dev"
         }
         
         var sparkleFrameworkPath: String?

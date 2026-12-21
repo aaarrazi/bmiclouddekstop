@@ -13,7 +13,7 @@ import "../../common"
 NCContextMenuTextField {
     id: replyMessageTextField
 
-    property color accentColor: palette.highlight
+    property color accentColor: Style.brandAccent
 
     signal sendReply(string reply)
     function sendReplyMessage() { if (text !== "") sendReply(text) }
