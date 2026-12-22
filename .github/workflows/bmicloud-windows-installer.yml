@@ -200,7 +200,11 @@ jobs:
               '            \'    CreateShortCut "$DESKTOP\\\\BMI Cloud.lnk" "$INSTDIR\\\\bin\\\\bmicloud.exe" "" "$INSTDIR\\\\bin\\\\bmicloud.exe" 0\\n\'\n'
               '            \'SectionEnd\\n\'\n'
               '        )\n'
-              '        self.defines["un_sections"] = \'Delete "$DESKTOP\\\\BMI Cloud.lnk"\\n\'\n'
+              '        self.defines["un_sections"] = (\n'
+              '            \'Section "un.Desktop Shortcut"\\n\'\n'
+              '            \'    Delete "$DESKTOP\\\\BMI Cloud.lnk"\\n\'\n'
+              '            \'SectionEnd\\n\'\n'
+              '        )\n'
               '        self.applicationExecutable = "bmicloud"'
           )
           assert old_block in text, 'Expected packaging block not found in nextcloud-client.py'
