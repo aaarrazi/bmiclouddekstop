@@ -50,9 +50,11 @@ QUrl Updater::updateUrl()
 #if NEXTCLOUD_DEV
     updateBaseUrl = QUrl(QString::fromLocal8Bit(qgetenv("OCC_UPDATE_URL")));
 #endif
+#ifdef APPLICATION_UPDATE_URL
     if (updateBaseUrl.isEmpty()) {
         updateBaseUrl = QUrl(QLatin1String(APPLICATION_UPDATE_URL));
     }
+#endif
     if (!updateBaseUrl.isValid() || updateBaseUrl.host() == ".") {
         return QUrl();
     }

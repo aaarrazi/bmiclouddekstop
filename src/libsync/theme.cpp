@@ -577,7 +577,11 @@ bool Theme::monoIconsAvailable() const
 
 QString Theme::updateCheckUrl() const
 {
-    return APPLICATION_UPDATE_URL;
+#ifdef APPLICATION_UPDATE_URL
+    return QString::fromLatin1(APPLICATION_UPDATE_URL);
+#else
+    return {};
+#endif
 }
 
 qint64 Theme::newBigFolderSizeLimit() const
