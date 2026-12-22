@@ -113,6 +113,7 @@ target_link_libraries(SystrayFileDetailsTest PRIVATE nextcloudGuiSharing nextclo
 set_tests_properties(SystrayFileDetailsTest PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 nextcloud_add_test(PushNotifications)
 nextcloud_add_test(Theme)
+set_tests_properties(ThemeTest PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 nextcloud_add_test(SettingsDialog)
 nextcloud_add_test(WindowShortcutFilter)
 nextcloud_add_test(WindowGeometry)
