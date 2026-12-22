@@ -159,6 +159,14 @@ jobs:
       - name: Package Windows Installer
         shell: pwsh
         run: |
+          $blueprintFile = "${{ github.workspace }}\${{ env.CRAFT_TARGET }}\etc\blueprints\locations\craft-blueprints-nextcloud\nextcloud-client\nextcloud-client.py"
+          if (Test-Path $blueprintFile) {
+              $content = Get-Content -Raw -Path $blueprintFile
+              if ($content -notmatch '(?m)^import os\b') {
+                  Set-Content -Path $blueprintFile -Value ("import os`r`n" + $content) -NoNewline
+              }
+          }
+
           function craft() {
               & "${{ steps.setup-python.outputs.python-path }}" "${{ env.CRAFT_MASTER_LOCATION }}\CraftMaster.py" --config "${{ env.CRAFT_MASTER_CONFIG }}" --target ${{ env.CRAFT_TARGET }} -c $args
               if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
@@ -167,7 +175,7 @@ jobs:
           craft --package --src-dir "${{ github.workspace }}" nextcloud-client
 
           $tmpDir = "${{ github.workspace }}\${{ env.CRAFT_TARGET }}\tmp"
-          $installers = Get-ChildItem -Path $tmpDir -Filter "*.exe" -File -ErrorAction SilentlyContinue
+          $installers = Get-ChildItem -Path $tmpDir -Filter "*.exe" -File -Recurse -ErrorAction SilentlyContinue
           if (-not $installers) {
               throw "No Windows installer (.exe) was generated in $tmpDir."
           }
@@ -177,6 +185,6 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: bmicloud-windows-installer-${{ github.sha }}
-          path: ${{ github.workspace }}\${{ env.CRAFT_TARGET }}\tmp\*.exe
+          path: ${{ github.workspace }}\${{ env.CRAFT_TARGET }}\tmp\**\*.exe
           if-no-files-found: error
           retention-days: 30
