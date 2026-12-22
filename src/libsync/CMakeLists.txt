@@ -66,6 +66,8 @@ set(libsync_SRCS
     accessmanager.cpp
     configfile.h
     configfile.cpp
+    virtualfilescachemanager.h
+    virtualfilescachemanager.cpp
     abstractnetworkjob.h
     abstractnetworkjob.cpp
     networkjobs.h

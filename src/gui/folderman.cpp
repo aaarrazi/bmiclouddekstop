@@ -6,6 +6,7 @@
 
 #include "folderman.h"
 #include "configfile.h"
+#include "virtualfilescachemanager.h"
 #include "folder.h"
 #include "syncresult.h"
 #include "theme.h"
@@ -60,6 +61,7 @@ FolderMan::FolderMan(QObject *parent)
     , _lockWatcher(new LockWatcher)
 #ifdef Q_OS_WIN
     , _navigationPaneHelper(this)
+    , _virtualDriveHelper(this)
 #endif
 {
     _socketApi.reset(new SocketApi);
@@ -93,6 +95,9 @@ FolderMan::FolderMan(QObject *parent)
         this, &FolderMan::slotWatchedFileUnlocked);
 
     connect(this, &FolderMan::folderListChanged, this, &FolderMan::slotSetupPushNotifications);
+#ifdef Q_OS_WIN
+    connect(this, &FolderMan::folderListChanged, &_virtualDriveHelper, &VirtualDriveHelper::scheduleUpdateDriveMapping);
+#endif
 }
 
 FolderMan::~FolderMan()
@@ -1430,7 +1435,7 @@ void FolderMan::slotFolderSyncStarted()
   * This delay is particularly useful to avoid late file change notifications
   * (that we caused ourselves by syncing) from triggering another spurious sync.
   */
-void FolderMan::slotFolderSyncFinished(const SyncResult &)
+void FolderMan::slotFolderSyncFinished(const SyncResult &result)
 {
     auto f = qobject_cast<Folder *>(sender());
     ASSERT(f);
@@ -1442,6 +1447,19 @@ void FolderMan::slotFolderSyncFinished(const SyncResult &)
         qPrintable(f->shortGuiLocalPath()),
         qPrintable(f->accountState()->account()->displayName()),
         qPrintable(f->remoteUrl().toString()));
+
+    if (result.status() == SyncResult::Success
+        && f->virtualFilesEnabled()
+        && !f->vfs().isHydrating()) {
+        const auto maxCacheSizeMB = ConfigFile().virtualFilesCacheMaxSizeMB();
+        if (maxCacheSizeMB > 0) {
+            const auto maxBytes = maxCacheSizeMB * VirtualFilesCacheManager::bytesPerMegabyte;
+            const auto eviction = VirtualFilesCacheManager::evictToQuota(f->path(), f->vfs(), maxBytes);
+            if (eviction.evictedFiles > 0) {
+                scheduleFolder(f);
+            }
+        }
+    }
 
     if (f == _currentSyncFolder) {
         _lastSyncFolder = _currentSyncFolder;

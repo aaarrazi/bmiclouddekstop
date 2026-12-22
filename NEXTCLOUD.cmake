@@ -17,7 +17,7 @@ else()
 endif()
 
 set( APPLICATION_CONFIG_NAME "${APPLICATION_EXECUTABLE}" )
-set( APPLICATION_DOMAIN     "nextcloud.com" )
+set( APPLICATION_DOMAIN     "cloud.bmigroup.co.id" )
 set( APPLICATION_VENDOR     "BMI CORP." )
 set( APPLICATION_UPDATE_URL "" CACHE STRING "URL for updater" )
 set(APPLICATION_SPARKLE_PUBLIC_ED_KEY "c3RcfDWDayvsYSZW8FhZN1UOJhvPVN30zleb4zOqbtU=" CACHE STRING "Base64-encoded Sparkle EdDSA public key for macOS updates")
@@ -80,10 +80,10 @@ if(APPLE)
 endif()
 
 set( APPLICATION_ICON_SET   "PNG" )
-set( APPLICATION_SERVER_URL "" CACHE STRING "URL for the server to use. If entered, the UI field will be pre-filled with it" )
+set( APPLICATION_SERVER_URL "https://cloud.bmigroup.co.id" CACHE STRING "URL for the server to use. If entered, the UI field will be pre-filled with it" )
 set( APPLICATION_SERVER_URL_ENFORCE ON ) # If set and APPLICATION_SERVER_URL is defined, the server can only connect to the pre-defined URL
-set( APPLICATION_REV_DOMAIN "com.nextcloud.desktopclient" )
-set( APPLICATION_REV_DOMAIN_DBUS "desktopclient.nextcloud.com" )
+set( APPLICATION_REV_DOMAIN "id.co.bmigroup.bmicloud" )
+set( APPLICATION_REV_DOMAIN_DBUS "bmicloud.bmigroup.co.id" )
 set( DEVELOPMENT_TEAM "NKUJUXUJ3B" CACHE STRING "Apple Development Team ID" )
 set( APPLICATION_VIRTUALFILE_SUFFIX "bmicloud" CACHE STRING "Virtual file suffix (not including the .)")
 set( APPLICATION_OCSP_STAPLING_ENABLED OFF )
@@ -108,7 +108,7 @@ option( BUILD_UPDATER "Build updater" ON )
 
 option( WITH_PROVIDERS "Build with providers list" ON )
 
-option( ENFORCE_VIRTUAL_FILES_SYNC_FOLDER "Enforce use of virtual files sync folder when available" OFF )
+option( ENFORCE_VIRTUAL_FILES_SYNC_FOLDER "Enforce use of virtual files sync folder when available" ON )
 option( DISABLE_VIRTUAL_FILES_SYNC_FOLDER "Disable use of virtual files sync folder even when available" OFF )
 
 option(ENFORCE_SINGLE_ACCOUNT "Enforce use of a single account in desktop client" OFF)
@@ -128,17 +128,17 @@ option( APPLICATION_WIZARD_USE_CUSTOM_LOGO "Use the logo from ':/client/theme/co
 #
 if(WIN32)
     # Context Menu
-    set( WIN_SHELLEXT_CONTEXT_MENU_GUID      "{BC6988AB-ACE2-4B81-84DC-DC34F9B24401}" )
+    set( WIN_SHELLEXT_CONTEXT_MENU_GUID      "{1DB7B12A-7FC8-4BAE-BB1C-6CF94D602525}" )
 
     # Overlays
-    set( WIN_SHELLEXT_OVERLAY_GUID_ERROR     "{E0342B74-7593-4C70-9D61-22F294AAFE05}" )
-    set( WIN_SHELLEXT_OVERLAY_GUID_OK        "{E1094E94-BE93-4EA2-9639-8475C68F3886}" )
-    set( WIN_SHELLEXT_OVERLAY_GUID_OK_SHARED "{E243AD85-F71B-496B-B17E-B8091CBE93D2}" )
-    set( WIN_SHELLEXT_OVERLAY_GUID_SYNC      "{E3D6DB20-1D83-4829-B5C9-941B31C0C35A}" )
-    set( WIN_SHELLEXT_OVERLAY_GUID_WARNING   "{E4977F33-F93A-4A0A-9D3C-83DEA0EE8483}" )
+    set( WIN_SHELLEXT_OVERLAY_GUID_ERROR     "{2C7DAA73-C2C1-450F-90A1-39E011CCBAFD}" )
+    set( WIN_SHELLEXT_OVERLAY_GUID_OK        "{E603CB74-554F-498E-B6C4-BFCC5EA2B253}" )
+    set( WIN_SHELLEXT_OVERLAY_GUID_OK_SHARED "{6021B16B-5E82-478A-BE05-44EC16FE6890}" )
+    set( WIN_SHELLEXT_OVERLAY_GUID_SYNC      "{01F9EB2B-1502-4403-8167-F8388A460EB6}" )
+    set( WIN_SHELLEXT_OVERLAY_GUID_WARNING   "{875F21F9-0359-47F8-83A8-AB5FB73122BB}" )
 
     # MSI Upgrade Code (without brackets)
-    set( WIN_MSI_UPGRADE_CODE                "FD2FCCA9-BB8F-4485-8F70-A0621B84A7F4" )
+    set( WIN_MSI_UPGRADE_CODE                "725E204C-462B-4B1B-8618-5C11260CBBD7" )
 
     # UpgradeCode (without brackets) of a legacy MSI product to replace set via brander
     set( WIN_MSI_LEGACY_UPGRADE_CODE         "" )
