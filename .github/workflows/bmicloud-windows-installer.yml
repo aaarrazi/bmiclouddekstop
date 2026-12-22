@@ -166,8 +166,16 @@ jobs:
           workspace = Path(os.environ['GITHUB_WORKSPACE'])
           target = os.environ['CRAFT_TARGET']
           blueprint = workspace / target / 'etc' / 'blueprints' / 'locations' / 'craft-blueprints-nextcloud' / 'nextcloud-client' / 'nextcloud-client.py'
+          blacklist = blueprint.with_name('blacklist.txt')
           icon = str(workspace / 'admin' / 'win' / 'msi' / 'installer.ico')
           text = blueprint.read_text(encoding='utf-8').replace('\r\n', '\n')
+
+          if blacklist.exists():
+              bl_text = blacklist.read_text(encoding='utf-8').replace('\r\n', '\n')
+              old_exe_rule = 'bin/(?!(nextcloud|nextcloudcmd|QtWebEngineProcess)).*\\.exe'
+              new_exe_rule = 'bin/(?!(bmicloud|bmicloudcmd|nextcloud|nextcloudcmd|QtWebEngineProcess)).*\\.exe'
+              assert old_exe_rule in bl_text, 'Expected exe strip regex not found in blacklist.txt'
+              blacklist.write_text(bl_text.replace(old_exe_rule, new_exe_rule, 1), encoding='utf-8')
 
           if 'import os\n' not in text:
               text = 'import os\n' + text
@@ -220,6 +228,11 @@ jobs:
           }
 
           craft --package --src-dir "${{ github.workspace }}" nextcloud-client
+
+          $archiveExe = "${{ github.workspace }}\${{ env.CRAFT_TARGET }}\build\nextcloud-client\archive\bin\bmicloud.exe"
+          if (-not (Test-Path $archiveExe)) {
+              throw "Packaged archive is missing $archiveExe."
+          }
 
           $tmpDir = "${{ github.workspace }}\${{ env.CRAFT_TARGET }}\tmp"
           $installers = Get-ChildItem -Path $tmpDir -Filter "*.exe" -File -Recurse -ErrorAction SilentlyContinue
