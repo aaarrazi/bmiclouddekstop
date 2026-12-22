@@ -159,13 +159,56 @@ jobs:
       - name: Package Windows Installer
         shell: pwsh
         run: |
-          $blueprintFile = "${{ github.workspace }}\${{ env.CRAFT_TARGET }}\etc\blueprints\locations\craft-blueprints-nextcloud\nextcloud-client\nextcloud-client.py"
-          if (Test-Path $blueprintFile) {
-              $content = Get-Content -Raw -Path $blueprintFile
-              if ($content -notmatch '(?m)^import os\b') {
-                  Set-Content -Path $blueprintFile -Value ("import os`r`n" + $content) -NoNewline
-              }
-          }
+          $patchScript = @'
+          import os
+          from pathlib import Path
+
+          workspace = Path(os.environ['GITHUB_WORKSPACE'])
+          target = os.environ['CRAFT_TARGET']
+          blueprint = workspace / target / 'etc' / 'blueprints' / 'locations' / 'craft-blueprints-nextcloud' / 'nextcloud-client' / 'nextcloud-client.py'
+          icon = str(workspace / 'admin' / 'win' / 'msi' / 'installer.ico')
+          text = blueprint.read_text(encoding='utf-8').replace('\r\n', '\n')
+
+          if 'import os\n' not in text:
+              text = 'import os\n' + text
+
+          text = text.replace('self.description = "Nextcloud Desktop Client"', 'self.description = "BMI Cloud Desktop Client"')
+          text = text.replace('self.displayName = "Nextcloud"', 'self.displayName = "BMI Cloud"')
+          text = text.replace('self.webpage = "https://nextcloud.com"', 'self.webpage = "https://cloud.bmigroup.co.id"')
+
+          old_block = (
+              '        self.defines["appname"] = "nextcloud"\n'
+              '        self.defines["company"] = "Nextcloud GmbH"\n'
+              '        self.applicationExecutable = "nextcloud"'
+          )
+          new_block = (
+              '        self.defines["productname"] = "BMI Cloud"\n'
+              '        self.defines["display_name"] = "BMI Cloud"\n'
+              '        self.defines["appname"] = "bmicloud"\n'
+              '        self.defines["company"] = "BMI CORP."\n'
+              '        self.defines["website"] = "https://cloud.bmigroup.co.id"\n'
+              f'        self.defines["icon"] = {icon!r}\n'
+              '        self.defines["shortcuts"] = [\n'
+              '            {\n'
+              '                "name": "BMI Cloud",\n'
+              '                "target": "bin/bmicloud.exe",\n'
+              '                "description": "BMI Cloud Desktop Client",\n'
+              '            }\n'
+              '        ]\n'
+              '        self.defines["sections"] = (\n'
+              '            \'Section "Desktop Shortcut"\\n\'\n'
+              '            \'    CreateShortCut "$DESKTOP\\\\BMI Cloud.lnk" "$INSTDIR\\\\bin\\\\bmicloud.exe" "" "$INSTDIR\\\\bin\\\\bmicloud.exe" 0\\n\'\n'
+              '            \'SectionEnd\\n\'\n'
+              '        )\n'
+              '        self.defines["un_sections"] = \'Delete "$DESKTOP\\\\BMI Cloud.lnk"\\n\'\n'
+              '        self.applicationExecutable = "bmicloud"'
+          )
+          assert old_block in text, 'Expected packaging block not found in nextcloud-client.py'
+          text = text.replace(old_block, new_block, 1)
+          blueprint.write_text(text, encoding='utf-8')
+          '@
+          & "${{ steps.setup-python.outputs.python-path }}" -c $patchScript
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
           function craft() {
               & "${{ steps.setup-python.outputs.python-path }}" "${{ env.CRAFT_MASTER_LOCATION }}\CraftMaster.py" --config "${{ env.CRAFT_MASTER_CONFIG }}" --target ${{ env.CRAFT_TARGET }} -c $args
