@@ -479,8 +479,6 @@ IF( WIN32 )
         navigationpaneentrypolicy.h
         navigationpanehelper.h
         navigationpanehelper.cpp
-        virtualdrivehelper.h
-        virtualdrivehelper.cpp
         shellextensionsserver.cpp
         ${CMAKE_SOURCE_DIR}/src/common/shellextensionutils.cpp)
 ENDIF()

@@ -61,7 +61,6 @@ FolderMan::FolderMan(QObject *parent)
     , _lockWatcher(new LockWatcher)
 #ifdef Q_OS_WIN
     , _navigationPaneHelper(this)
-    , _virtualDriveHelper(this)
 #endif
 {
     _socketApi.reset(new SocketApi);
@@ -95,9 +94,6 @@ FolderMan::FolderMan(QObject *parent)
         this, &FolderMan::slotWatchedFileUnlocked);
 
     connect(this, &FolderMan::folderListChanged, this, &FolderMan::slotSetupPushNotifications);
-#ifdef Q_OS_WIN
-    connect(this, &FolderMan::folderListChanged, &_virtualDriveHelper, &VirtualDriveHelper::scheduleUpdateDriveMapping);
-#endif
 }
 
 FolderMan::~FolderMan()

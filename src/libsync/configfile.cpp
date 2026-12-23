@@ -97,7 +97,6 @@ static constexpr char lastSelectedAccountC[] = "lastSelectedAccount";
 
 static constexpr int deleteFilesThresholdDefaultValue = 100;
 static constexpr qint64 virtualFilesCacheMaxSizeMBDefaultValue = 10240;
-static constexpr char virtualDriveLetterDefaultValue[] = "B";
 }
 
 namespace OCC {
@@ -1642,32 +1641,6 @@ void ConfigFile::setVirtualFilesCacheMaxSizeMB(const qint64 maxSizeMB)
 {
     QSettings settings(configFile(), QSettings::IniFormat);
     settings.setValue(virtualFilesCacheMaxSizeMBC, maxSizeMB < 0 ? 0 : maxSizeMB);
-    settings.sync();
-}
-
-bool ConfigFile::virtualDriveEnabled() const
-{
-    QSettings settings(configFile(), QSettings::IniFormat);
-    return settings.value(virtualDriveEnabledC, true).toBool();
-}
-
-void ConfigFile::setVirtualDriveEnabled(const bool enabled)
-{
-    QSettings settings(configFile(), QSettings::IniFormat);
-    settings.setValue(virtualDriveEnabledC, enabled);
-    settings.sync();
-}
-
-QString ConfigFile::virtualDriveLetter() const
-{
-    QSettings settings(configFile(), QSettings::IniFormat);
-    return settings.value(virtualDriveLetterC, QLatin1String(virtualDriveLetterDefaultValue)).toString().trimmed();
-}
-
-void ConfigFile::setVirtualDriveLetter(const QString &letter)
-{
-    QSettings settings(configFile(), QSettings::IniFormat);
-    settings.setValue(virtualDriveLetterC, letter.trimmed());
     settings.sync();
 }
 

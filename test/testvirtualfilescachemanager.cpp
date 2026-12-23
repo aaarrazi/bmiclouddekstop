@@ -205,20 +205,12 @@ private Q_SLOTS:
 
         OCC::ConfigFile cfg;
         QCOMPARE(cfg.virtualFilesCacheMaxSizeMB(), OCC::VirtualFilesCacheManager::defaultMaxCacheSizeMB);
-        QCOMPARE(cfg.virtualDriveEnabled(), true);
-        QCOMPARE(cfg.virtualDriveLetter(), u"B"_s);
 
         cfg.setVirtualFilesCacheMaxSizeMB(5120);
         QCOMPARE(cfg.virtualFilesCacheMaxSizeMB(), 5120);
 
         cfg.setVirtualFilesCacheMaxSizeMB(-50);
         QCOMPARE(cfg.virtualFilesCacheMaxSizeMB(), 0);
-
-        cfg.setVirtualDriveEnabled(false);
-        QCOMPARE(cfg.virtualDriveEnabled(), false);
-
-        cfg.setVirtualDriveLetter(u" G "_s);
-        QCOMPARE(cfg.virtualDriveLetter(), u"G"_s);
     }
 };
 

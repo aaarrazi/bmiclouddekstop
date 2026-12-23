@@ -140,7 +140,7 @@ jobs:
           $PSNativeCommandUseErrorActionPreference = $false
 
           if ($testScope -eq 'targeted') {
-              & ctest @testOptions --parallel 1 -R '^(ThemeTest|VirtualFilesCacheManagerTest|VirtualDriveHelperTest)$'
+              & ctest @testOptions --parallel 1 -R '^(ThemeTest|VirtualFilesCacheManagerTest)$'
               exit $LASTEXITCODE
           }
 

@@ -16,7 +16,6 @@
 #include "folderwatcher.h"
 #ifdef Q_OS_WIN
 #include "navigationpanehelper.h"
-#include "virtualdrivehelper.h"
 #endif
 #include "syncfileitem.h"
 
@@ -151,7 +150,6 @@ public:
 
 #ifdef Q_OS_WIN
     NavigationPaneHelper &navigationPaneHelper() { return _navigationPaneHelper; }
-    VirtualDriveHelper &virtualDriveHelper() { return _virtualDriveHelper; }
 #endif
 
     /**
@@ -420,7 +418,6 @@ private:
     QScopedPointer<SocketApi> _socketApi;
 #ifdef Q_OS_WIN
     NavigationPaneHelper _navigationPaneHelper;
-    VirtualDriveHelper _virtualDriveHelper;
 #endif
 
     bool _appRestartRequired = false;

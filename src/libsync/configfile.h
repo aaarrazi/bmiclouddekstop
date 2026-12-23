@@ -350,13 +350,6 @@ public:
     [[nodiscard]] qint64 virtualFilesCacheMaxSizeMB() const;
     void setVirtualFilesCacheMaxSizeMB(qint64 maxSizeMB);
 
-    /// Windows virtual drive letter mapping for the primary sync folder.
-    [[nodiscard]] bool virtualDriveEnabled() const;
-    void setVirtualDriveEnabled(bool enabled);
-
-    [[nodiscard]] QString virtualDriveLetter() const;
-    void setVirtualDriveLetter(const QString &letter);
-
     static constexpr char unbrandedAppName[] = "Nextcloud";
     static constexpr char legacyAppName[] = "Owncloud";
 
@@ -388,8 +381,6 @@ public:
     static constexpr char uploadLimitC[] = "BWLimit/uploadLimit";
     static constexpr char downloadLimitC[] = "BWLimit/downloadLimit";
     static constexpr char virtualFilesCacheMaxSizeMBC[] = "virtualFilesCacheMaxSizeMB";
-    static constexpr char virtualDriveEnabledC[] = "virtualDriveEnabled";
-    static constexpr char virtualDriveLetterC[] = "virtualDriveLetter";
 
 protected:
     void storeData(const QString &group, const QString &key, const QVariant &value);
