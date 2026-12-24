@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BMI Cloud Dekstop</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="brand">
+        <img src="logo.png" alt="BMI Cloud Dekstop" class="brand-logo" />
+        <div>
+          <h1>BMI Cloud Dekstop</h1>
+          <p class="subtitle">cloud.bmigroup.co.id</p>
+        </div>
+      </div>
+      <span id="status-badge" class="badge badge-offline">Terhenti</span>
+    </header>
+
+    <main class="container">
+      <section id="env-banner" class="card warning-card hidden">
+        <strong>Komponen belum lengkap:</strong>
+        <ul id="env-list"></ul>
+      </section>
+
+      <section id="login-view" class="card login-card hidden">
+        <h2>Masuk ke BMI Cloud Dekstop</h2>
+        <p class="muted">
+          Hubungkan akun BMI Cloud Anda untuk mengakses seluruh file langsung melalui drive
+          virtual <strong>B:\</strong> tanpa memenuhi kapasitas harddisk.
+        </p>
+        <button id="btn-login" class="btn btn-primary">Login via Browser</button>
+        <button id="btn-cancel-login" class="btn btn-secondary hidden">Batalkan Login</button>
+        <p id="login-hint" class="muted small hidden">
+          Selesaikan login di browser lalu klik <strong>Grant access</strong>...
+        </p>
+      </section>
+
+      <section id="dashboard-view" class="hidden">
+        <div class="card">
+          <div class="row-between">
+            <div>
+              <div class="label">Akun Aktif</div>
+              <div id="account-name" class="value">-</div>
+            </div>
+            <button id="btn-logout" class="btn btn-ghost">Logout</button>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="row-between">
+            <div>
+              <div class="label">Drive Virtual</div>
+              <div id="mount-point" class="value">B:\</div>
+            </div>
+            <div class="btn-group">
+              <button id="btn-open-drive" class="btn btn-primary">Buka Drive</button>
+              <button id="btn-toggle-mount" class="btn btn-secondary">Hubungkan</button>
+            </div>
+          </div>
+
+          <p id="transfer-info" class="muted small">Siap digunakan.</p>
+          <p id="error-info" class="error-text small hidden"></p>
+        </div>
+
+        <div class="card">
+          <div class="row-between">
+            <div>
+              <div class="label">Cache Lokal</div>
+              <div id="cache-usage" class="value">0 MB / 10 GB</div>
+            </div>
+            <button id="btn-clear-cache" class="btn btn-secondary">Bersihkan Cache</button>
+          </div>
+          <div id="cache-path" class="path-text">-</div>
+        </div>
+
+        <div class="card">
+          <div class="row-between">
+            <h2>Proses Sinkronisasi</h2>
+            <span id="speed-badge" class="muted small">0 B/s</span>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-box">
+              <div class="stat-label">Sedang Proses</div>
+              <div id="stat-active" class="stat-value stat-active">0</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Berhasil</div>
+              <div id="stat-success" class="stat-value stat-success">0</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Gagal</div>
+              <div id="stat-failed" class="stat-value stat-failed">0</div>
+            </div>
+          </div>
+
+          <div id="active-transfers-section" class="sync-section hidden">
+            <div class="label">Sedang Berlangsung</div>
+            <div id="active-transfers-list" class="sync-list"></div>
+          </div>
+
+          <div class="sync-section">
+            <div class="label">Riwayat Sinkronisasi Terbaru</div>
+            <div id="recent-transfers-list" class="sync-list">
+              <div class="empty-state">Belum ada aktivitas sinkronisasi.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div id="toast" class="toast hidden"></div>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

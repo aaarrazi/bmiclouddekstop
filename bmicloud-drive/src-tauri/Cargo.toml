@@ -1,0 +1,31 @@
+[package]
+name = "bmicloud-drive"
+version = "1.0.0"
+description = "BMI Cloud Dekstop"
+authors = ["BMI CORP."]
+edition = "2021"
+
+[lib]
+name = "bmicloud_drive_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+tokio = { version = "1", features = ["time", "sync"] }
+keyring = { version = "3", features = ["windows-native"] }
+directories = "6"
+open = "5"
+thiserror = "2"
+
+[target.'cfg(windows)'.dependencies]
+winreg = "0.55"
+windows-sys = { version = "0.59", features = ["Win32_Storage_FileSystem"] }
+
+[dev-dependencies]
+tempfile = "3"
